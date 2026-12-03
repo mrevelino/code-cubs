@@ -27,6 +27,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{min-height:100%}
 body{
   background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;
@@ -112,6 +113,7 @@ details.grown[open] summary::before{transform:rotate(90deg)}
 /* robot board */
 .board{position:relative;width:min(100%,440px);aspect-ratio:1;max-width:100%;background:var(--card);border:4px solid var(--line);border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);padding:6px;gap:6px}
 .cell{background:var(--tile);border-radius:12px;display:grid;place-items:center;font-size:clamp(24px,8vw,44px)}
+.pic{display:block;width:78%;height:78%}
 .cell.goal{background:#FFF3C9;animation:glow 1.4s ease-in-out infinite}
 .bot{position:absolute;width:calc((100% - 24px)/5);height:calc((100% - 24px)/5);display:grid;place-items:center;font-size:clamp(30px,10vw,54px);transition:left .38s ease,top .38s ease;pointer-events:none;z-index:2}
 .board-inner{position:absolute;inset:6px}
@@ -243,6 +245,9 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 
 /* ---------- game data ---------- */
+/* Drawn here because older tablets have no rock or fly emoji. Elsewhere use only emoji from 2016 or earlier. */
+const ROCK=`<svg class="pic" viewBox="0 0 64 64" role="img" aria-label="Rock"><path d="M6 52 L11 30 L25 14 L42 16 L55 32 L59 52 Z" fill="#8A97A1" stroke="#55636E" stroke-width="3" stroke-linejoin="round"/><path d="M25 14 L42 16 L36 29 L20 31 Z" fill="#B9C4CC"/><path d="M36 29 L43 40 L40 50" fill="none" stroke="#55636E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const FLY=`<svg class="pic" viewBox="0 0 64 64" role="img" aria-label="Fly"><g fill="#FFFFFF" stroke="#5A7486" stroke-width="2.5"><ellipse cx="17" cy="35" rx="9" ry="17" transform="rotate(40 17 35)"/><ellipse cx="47" cy="35" rx="9" ry="17" transform="rotate(-40 47 35)"/></g><ellipse cx="32" cy="38" rx="10" ry="16" fill="#2B3440"/><circle cx="32" cy="19" r="9" fill="#2B3440"/><circle cx="25" cy="16" r="6" fill="#E5483A"/><circle cx="39" cy="16" r="6" fill="#E5483A"/><circle cx="26" cy="14" r="2" fill="#FFFFFF"/><circle cx="40" cy="14" r="2" fill="#FFFFFF"/></svg>`;
 const ROBOT_LEVELS=[
   {start:[2,0],goal:[2,2],rocks:[]},
   {start:[4,1],goal:[1,1],rocks:[]},
@@ -251,19 +256,19 @@ const ROBOT_LEVELS=[
   {start:[0,0],goal:[4,4],rocks:[[0,2],[1,2],[3,1],[3,2],[3,3]]}
 ];
 const PATTERN_LEVELS=['AB','AAB','ABC','ABB','mix'];
-const PATTERN_SETS=[['🍎','🍌','🍇','🍊'],['🐶','🐱','🐸','🐵'],['🔴','🟡','🔵','🟢'],['🚗','🚀','🚂','🚁']];
+const PATTERN_SETS=[['🍎','🍌','🍇','🍊'],['🐶','🐱','🐸','🐵'],['❤️','💛','💙','💚'],['🚗','🚀','🚂','🚁']];
 const SORT_LEVELS=[
-  {a:{label:'Red',icon:'🔴',color:'#E5483A',items:['🍎','🍓','🍒','🚒','🌹']},
-   b:{label:'Yellow',icon:'🟡',color:'#E9A912',items:['🍌','🍋','🌽','🐤','🧀']},
+  {a:{label:'Red',icon:'❤️',color:'#E5483A',items:['🍎','🍓','🍒','🚒','🌹']},
+   b:{label:'Yellow',icon:'💛',color:'#E9A912',items:['🍌','🍋','🌽','🐤','🧀']},
    test:'is it red?'},
   {a:{label:'Animals',icon:'🐾',color:'#8B5AD4',items:['🐶','🐱','🐮','🐷','🐰']},
-   b:{label:'Food',icon:'🍽️',color:'#29B06E',items:['🍕','🍪','🥕','🍞','🧁']},
+   b:{label:'Food',icon:'🍽️',color:'#29B06E',items:['🍕','🍪','🥕','🍞','🍰']},
    test:'is it an animal?'},
   {a:{label:'Sky',icon:'☁️',color:'#3D9DE8',items:['🐦','🦋','✈️','🎈','🚁']},
    b:{label:'Sea',icon:'🌊',color:'#1F6FB0',items:['🐟','🐙','🐳','🦀','⛵']},
    test:'does it go in the sky?'},
-  {a:{label:'Green',icon:'🟢',color:'#29B06E',items:['🥦','🐸','🍏','🥒','🦖']},
-   b:{label:'Blue',icon:'🔵',color:'#3D9DE8',items:['🐳','🫐','💧','🧢','👖']},
+  {a:{label:'Green',icon:'💚',color:'#29B06E',items:['🌲','🐸','🍏','🥒','🐢']},
+   b:{label:'Blue',icon:'💙',color:'#3D9DE8',items:['🐳','🦋','💧','🚙','👖']},
    test:'is it green?'}
 ];
 const LOOP_LEVELS=[2,3,5,4,6];
@@ -273,13 +278,13 @@ const GAMES={
     intro:'Help the robot get the star! Tap the arrows to make a plan, then press Go.'},
   pattern:{name:'What Comes Next?',art:'🍎',tag:'Patterns',cls:'g-pattern',levels:PATTERN_LEVELS.length,
     intro:'Look at the pattern. What comes next?'},
-  sort:{name:'Sorting Machine',art:'🧺',tag:'If / then',cls:'g-sort',levels:SORT_LEVELS.length,
+  sort:{name:'Sorting Machine',art:'📦',tag:'If / then',cls:'g-sort',levels:SORT_LEVELS.length,
     intro:'Put each thing in the right box!'},
   loop:{name:'Froggy Loop',art:'🐸',tag:'Repeat',cls:'g-loop',levels:LOOP_LEVELS.length,
     intro:'How many hops to reach the fly? Pick a number, then press Go.'}
 };
 
-const STICKERS=['🦖','🚀','🚒','🦁','🐙','🌈','🦄','🚂','🐉','🏆'];
+const STICKERS=['🐊','🚀','🚒','🦁','🐙','🌈','🦄','🚂','🐉','🏆'];
 const MAX_STARS=Object.values(GAMES).reduce((s,g)=>s+g.levels,0);
 const totalStars=()=>Object.keys(GAMES).reduce((s,k)=>s+Math.min(state.progress[k]||0,GAMES[k].levels),0);
 const stickerCount=()=>Math.min(STICKERS.length,Math.floor(totalStars()/2));
@@ -407,7 +412,7 @@ function win(id,lv){
       <button class="big b-tomato" id="tohome">🏠</button>
     </div></div>`;
   document.body.appendChild(ov);
-  const bits=['⭐','🎉','✨','🟡','🔵','🔴','🟢'];
+  const bits=['⭐','🎉','✨','💛','💙','❤️','💚'];
   for(let i=0;i<26;i++){
     const c=document.createElement('span');c.className='confetti';c.textContent=pick(bits);
     c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.6)+'s';
@@ -429,7 +434,7 @@ function robotGame(stage,lv){
   let cells='';
   for(let r=0;r<5;r++)for(let c=0;c<5;c++){
     const g=L.goal[0]===r&&L.goal[1]===c;
-    cells+=`<div class="cell ${g?'goal':''}">${g?'⭐':isRock(r,c)?'🪨':''}</div>`;
+    cells+=`<div class="cell ${g?'goal':''}">${g?'⭐':isRock(r,c)?ROCK:''}</div>`;
   }
   stage.innerHTML=`
     <div class="board" id="board">${cells}<div class="board-inner"><div class="bot" id="bot">🤖</div></div></div>
@@ -535,7 +540,7 @@ function sortGame(stage,lv){
 /* ---------- 4. Froggy Loop (repeat) ---------- */
 function loopGame(stage,lv){
   const target=LOOP_LEVELS[lv],tok=current.token;let n=1,running=false,at=0;
-  const pads=Array.from({length:7},(_,i)=>`<div class="lily">${i===target?'🪰':''}${i>0?`<span class="n">${i}</span>`:''}</div>`).join('');
+  const pads=Array.from({length:7},(_,i)=>`<div class="lily">${i===target?FLY:''}${i>0?`<span class="n">${i}</span>`:''}</div>`).join('');
   stage.innerHTML=`
     <div class="pond"><div class="pads">${pads}</div><div class="frog" id="frog">🐸</div></div>
     <div class="code" aria-label="Your loop">

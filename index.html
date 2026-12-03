@@ -176,6 +176,38 @@ details.grown[open] summary::before{transform:rotate(90deg)}
 .party p{margin:0;font-size:19px;font-weight:700;color:var(--soft)}
 .confetti{position:fixed;top:-60px;font-size:30px;pointer-events:none;z-index:21;animation:fall linear forwards}
 
+/* newer games */
+.g-bug{background:#C2463C}.g-story{background:#12878F}.g-band{background:#D0427F}.g-code{background:#4A5FC9}.g-pixel{background:#B8680F}.g-rocket{background:#34506A}
+.strip.fix .cmd{width:60px;height:60px;font-size:34px;box-shadow:0 4px 0 #2577B8}
+.opt:disabled{cursor:default}
+.band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(100%,420px)}
+.player{aspect-ratio:1;max-width:100%;border-radius:32px;font-size:clamp(60px,18vw,92px);box-shadow:0 7px 0 rgba(0,0,0,.2);transition:transform .12s,filter .12s}
+.band.listening .player{filter:brightness(.72)}
+.band .player.lit{transform:scale(1.07);filter:brightness(1.12);outline:7px solid var(--sun)}
+.keys span{font-size:32px}
+.secret{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:22px;border:4px solid transparent}
+.secret.now{border-color:var(--sun)}
+.pixels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,660px)}
+.pixbox{display:flex;flex-direction:column;gap:8px;text-align:center}
+.pixbox h3{font-size:20px}
+.pix{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;background:var(--card);border:4px solid var(--line);border-radius:20px;padding:8px}
+.pix>*{aspect-ratio:1;border-radius:8px;background:var(--tile);box-shadow:inset 0 0 0 2px rgba(29,52,69,.1);padding:0;min-width:0}
+.paint{width:72px;height:72px;border-radius:50%;border:5px solid var(--card);box-shadow:0 5px 0 var(--line)}
+.paint.sel{outline:5px solid var(--ink)}
+.launch{width:min(100%,460px);background:#BFE5FA;border:4px solid #9ED3F0;border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:center;overflow:hidden}
+.ship{font-size:100px;line-height:1.1}
+.ship.fly{animation:blast 1s ease-in forwards}
+.gauges{display:flex;gap:14px}
+.gauge{background:var(--card);border-radius:20px;padding:8px 22px;text-align:center;font-weight:800;min-width:104px}
+.gauge b{display:block;font-family:var(--font-display);font-size:46px;line-height:1.1}
+.gauge.mine{background:var(--sun)}
+.tank{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:100%}
+.tank i{height:38px;border-radius:9px;background:var(--card)}
+.tank i.on{background:var(--tomato)}
+.tank i.line{outline:4px solid var(--ink)}
+.op{min-width:88px;font-size:32px}
+@keyframes blast{to{transform:translateY(-420px)}}
+
 .shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
@@ -271,6 +303,47 @@ const SORT_LEVELS=[
    b:{label:'Blue',icon:'💙',color:'#3D9DE8',items:['🐳','🦋','💧','🚙','👖']},
    test:'is it green?'}
 ];
+/* Each plan has exactly one wrong arrow. Tapping an arrow turns it. */
+const BUG_LEVELS=[
+  {start:[2,0],goal:[2,3],rocks:[],prog:'rur'},
+  {start:[4,1],goal:[2,2],rocks:[],prog:'uul'},
+  {start:[0,0],goal:[2,2],rocks:[[1,1],[0,2]],prog:'ddlr'},
+  {start:[4,0],goal:[1,3],rocks:[[3,0],[3,1]],prog:'rrurur'},
+  {start:[0,4],goal:[4,0],rocks:[[2,4],[1,2],[4,2],[2,1]],prog:'dlddlrdl'}
+];
+const STORY_LEVELS=[
+  {pics:['🥚','🐣','🐔'],say:'First there is an egg. Then a chick hatches. Last, it is a big hen!'},
+  {pics:['🌱','🌳','🍎'],say:'First a little plant. Then a big tree. Last, an apple to eat!'},
+  {pics:['🛁','👕','📖','😴'],say:'Bedtime! Take a bath, put on a shirt, read a book, then sleep.'},
+  {pics:['☁️','❄️','⛄','💧'],say:'A cloud comes. Snow falls. We make a snowman. Then it melts!'},
+  {pics:['✏️','✉️','📮','🚚','🏠'],say:'Write a letter. Put it in an envelope. Post it. A truck drives it. It is home!'}
+];
+const BAND_LEVELS=5;
+const BAND=[
+  {pic:'🐸',name:'Frog',color:'#29B06E',note:262},
+  {pic:'🐶',name:'Dog',color:'#E9A912',note:330},
+  {pic:'🐱',name:'Cat',color:'#D9488B',note:392},
+  {pic:'🐦',name:'Bird',color:'#3D9DE8',note:523}
+];
+const CODE_LEVELS=[{keys:2,len:3},{keys:3,len:3},{keys:3,len:4},{keys:4,len:4},{keys:4,len:5}];
+const CODE_PICS=['🐶','🐱','🐵','🐷','🐰','🐼'];
+const CODE_SYMS=[{ch:'▲',color:'#E5483A'},{ch:'●',color:'#2577B8'},{ch:'■',color:'#1C8A54'},{ch:'★',color:'#8B5AD4'}];
+const PIXEL_COLORS={r:{name:'Red',hex:'#E5483A'},y:{name:'Yellow',hex:'#FFC63A'},g:{name:'Green',hex:'#29B06E'},b:{name:'Blue',hex:'#3D9DE8'}};
+const PIXEL_LEVELS=[
+  ['.r.','rrr','.r.'],
+  ['b...','bb..','bbb.','bbbb'],
+  ['.r.r.','rrrrr','rrrrr','.rrr.','..r..'],
+  ['..r..','.ryr.','..r..','..g..','.gg..'],
+  ['..r..','.rrr.','rrrrr','.yby.','.yby.']
+];
+const ROCKET_LEVELS=[
+  {start:0,goal:3,ops:[1]},
+  {start:2,goal:6,ops:[1,-1]},
+  {start:8,goal:5,ops:[1,-1]},
+  {start:0,goal:7,ops:[2,1]},
+  {start:1,goal:9,ops:[5,-1,1]}
+];
+
 const LOOP_LEVELS=[2,3,5,4,6];
 
 const GAMES={
@@ -281,10 +354,20 @@ const GAMES={
   sort:{name:'Sorting Machine',art:'📦',tag:'If / then',cls:'g-sort',levels:SORT_LEVELS.length,
     intro:'Put each thing in the right box!'},
   loop:{name:'Froggy Loop',art:'🐸',tag:'Repeat',cls:'g-loop',levels:LOOP_LEVELS.length,
-    intro:'How many hops to reach the fly? Pick a number, then press Go.'}
+    intro:'How many hops to reach the fly? Pick a number, then press Go.'},
+  bug:{name:'Bug Hunt',art:'🐞',tag:'Fix it',cls:'g-bug',levels:BUG_LEVELS.length,
+    intro:'One arrow is wrong! Tap it to turn it, then press Go.'},
+  story:{name:'Story Steps',art:'📖',tag:'In order',cls:'g-story',levels:STORY_LEVELS.length,intro:''},
+  band:{name:'Animal Band',art:'🎵',tag:'Remember',cls:'g-band',levels:BAND_LEVELS,
+    intro:'Watch the animals sing. Then tap them in the same order!'},
+  code:{name:'Secret Code',art:'🔑',tag:'Symbols',cls:'g-code',levels:CODE_LEVELS.length,
+    intro:'Each shape is a secret animal. Look at the key and find them!'},
+  pixel:{name:'Pixel Painter',art:'🎨',tag:'Pixels',cls:'g-pixel',levels:PIXEL_LEVELS.length,
+    intro:'Pick a color. Tap the squares to copy the picture!'},
+  rocket:{name:'Rocket Count',art:'🚀',tag:'Numbers',cls:'g-rocket',levels:ROCKET_LEVELS.length,intro:''}
 };
 
-const STICKERS=['🐊','🚀','🚒','🦁','🐙','🌈','🦄','🚂','🐉','🏆'];
+const STICKERS=['🐊','🚀','🚒','🦁','🐙','🌈','🦄','🚂','🐉','🏆','🐬','🚁','🐯','🎸','🐼','⚽','🦊','🚜','🐧','🎡','🦉','🏰','🐢','👑'];
 const MAX_STARS=Object.values(GAMES).reduce((s,g)=>s+g.levels,0);
 const totalStars=()=>Object.keys(GAMES).reduce((s,k)=>s+Math.min(state.progress[k]||0,GAMES[k].levels),0);
 const stickerCount=()=>Math.min(STICKERS.length,Math.floor(totalStars()/2));
@@ -341,11 +424,17 @@ function home(){
     <details class="grown">
       <summary>For grown-ups</summary>
       <div class="tips">
-        <p>These games teach the four ideas behind every program, with no reading needed. Each game speaks its instructions out loud. Tap the speaker bubble to hear them again.</p>
+        <p>These ten games teach the first ideas of coding, with no reading needed. Each game speaks its instructions out loud. Tap the speaker bubble to hear them again.</p>
         <p><b>Robot Road: sequencing.</b> Your child plans every step before the robot moves, then runs the plan. When it bumps a rock, that is debugging: find the wrong arrow and fix it. Ask "Which arrow made it bump?"</p>
         <p><b>What Comes Next?: patterns.</b> Spotting AB, AAB, ABC and ABB repeats is the root of noticing structure in code. Try clapping the pattern together.</p>
         <p><b>Sorting Machine: if / then.</b> Each box is a condition. "If it is red, it goes here, else it goes there" is how programs make decisions.</p>
         <p><b>Froggy Loop: repeat.</b> Instead of saying "hop, hop, hop", we say "repeat 3 times: hop". Counting the lily pads first builds the habit of planning a loop.</p>
+        <p><b>Bug Hunt: debugging.</b> The plan is already written, but one arrow is wrong. Follow it with a finger, step by step, until it goes the wrong way.</p>
+        <p><b>Story Steps: order.</b> A program is a list of steps, and the order matters. Try it with real life: "What do we do first, socks or shoes?"</p>
+        <p><b>Animal Band: memory.</b> Computers follow instructions exactly. Here your child remembers a list and plays it back.</p>
+        <p><b>Secret Code: symbols.</b> Computers store everything as codes. One shape can stand for an animal.</p>
+        <p><b>Pixel Painter: pixels.</b> Every picture on a screen is made of little colored squares.</p>
+        <p><b>Rocket Count: variables.</b> The fuel box remembers a number, and each button changes it. It is good practice for adding and taking away up to 10.</p>
         <p>Short sessions of 10 to 15 minutes work best at 4 to 5 years old. Sit together, let them press the buttons, and praise the trying more than the stars.</p>
       </div>
     </details>
@@ -361,7 +450,7 @@ function home(){
   document.getElementById('restart-no').onclick=()=>{
     sfx.tap();conf.hidden=true;ask.hidden=false;document.getElementById('restart').focus()};
   document.getElementById('restart-yes').onclick=()=>{
-    state.progress={robot:0,pattern:0,sort:0,loop:0};save();sfx.yay();speak('All fresh! Let\'s play!');home()};
+    state.progress={};save();sfx.yay();speak('All fresh! Let\'s play!');home()};
   window.scrollTo(0,0);
 }
 
@@ -386,7 +475,7 @@ function openGame(id,lv){
   document.getElementById('say').onclick=()=>speak(document.getElementById('saytext').textContent);
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{sfx.tap();openGame(id,+b.dataset.lv)});
   const stage=document.getElementById('stage');
-  ({robot:robotGame,pattern:patternGame,sort:sortGame,loop:loopGame})[id](stage,lv);
+  ({robot:robotGame,pattern:patternGame,sort:sortGame,loop:loopGame,bug:(s,l)=>robotGame(s,l,'bug'),story:storyGame,band:bandGame,code:codeGame,pixel:pixelGame,rocket:rocketGame})[id](stage,lv);
   speak(document.getElementById('saytext').textContent);
   window.scrollTo(0,0);
 }
@@ -425,10 +514,11 @@ function win(id,lv){
   (n||ov.querySelector('#again')).focus();
 }
 
-/* ---------- 1. Robot Road (sequencing) ---------- */
-function robotGame(stage,lv){
-  const L=ROBOT_LEVELS[lv],tok=current.token;
-  const MAX=12;let cmds=[],running=false,pos=L.start.slice();
+/* ---------- 1 and 5. Robot Road (sequencing) and Bug Hunt (debugging) ---------- */
+function robotGame(stage,lv,id='robot'){
+  const fix=id==='bug',L=(fix?BUG_LEVELS:ROBOT_LEVELS)[lv],tok=current.token;
+  const MAX=12,LETTER={u:'up',d:'down',l:'left',r:'right'},TURN={up:'right',right:'down',down:'left',left:'up'};
+  let cmds=fix?[...L.prog].map(c=>LETTER[c]):[],running=false,pos=L.start.slice();
   const isRock=(r,c)=>L.rocks.some(k=>k[0]===r&&k[1]===c);
   const DIRS={up:[-1,0,'↑'],down:[1,0,'↓'],left:[0,-1,'←'],right:[0,1,'→']};
   let cells='';
@@ -438,19 +528,24 @@ function robotGame(stage,lv){
   }
   stage.innerHTML=`
     <div class="board" id="board">${cells}<div class="board-inner"><div class="bot" id="bot">🤖</div></div></div>
-    <div class="strip" id="strip" aria-label="Your plan"></div>
-    <div class="pad">
+    <div class="strip ${fix?'fix':''}" id="strip" aria-label="Your plan"></div>
+    <div class="pad" ${fix?'hidden':''}>
       <span></span><button class="arrow" data-d="up" aria-label="Up">↑</button><span></span>
       <button class="arrow" data-d="left" aria-label="Left">←</button><button class="arrow" data-d="down" aria-label="Down">↓</button><button class="arrow" data-d="right" aria-label="Right">→</button>
     </div>
     <div class="row">
-      <button class="big b-undo" id="undo">↩ Undo</button>
+      <button class="big b-undo" id="undo" ${fix?'hidden':''}>↩ Undo</button>
       <button class="big b-go" id="go">▶ Go!</button>
     </div>`;
   const bot=stage.querySelector('#bot'),strip=stage.querySelector('#strip');
   const place=()=>{bot.style.left=`calc(${pos[1]} * (100% + 6px) / 5)`;bot.style.top=`calc(${pos[0]} * (100% + 6px) / 5)`};
   place();
-  const draw=(hi=-1)=>{strip.innerHTML=cmds.map((d,i)=>`<span class="cmd ${i===hi?'now':''}">${DIRS[d][2]}</span>`).join('')};
+  const draw=(hi=-1)=>{strip.innerHTML=cmds.map((d,i)=>fix
+    ?`<button class="cmd ${i===hi?'now':''}" data-step="${i}" aria-label="Step ${i+1}: ${d}. Tap to turn">${DIRS[d][2]}</button>`
+    :`<span class="cmd ${i===hi?'now':''}">${DIRS[d][2]}</span>`).join('')};
+  draw();
+  if(fix)strip.onclick=e=>{const b=e.target.closest('[data-step]');if(!b||running)return;
+    const i=+b.dataset.step;cmds[i]=TURN[cmds[i]];sfx.tap();draw();strip.children[i].focus({preventScroll:true})};
   const lock=v=>{running=v;stage.querySelectorAll('button').forEach(b=>b.disabled=v)};
   stage.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
     if(running)return;if(cmds.length>=MAX){shake(strip);sfx.oops();return}
@@ -471,8 +566,8 @@ function robotGame(stage,lv){
       pos=[nr,nc];sfx.step();place();await sleep(450);
     }
     if(!alive(tok))return;
-    if(pos[0]===L.goal[0]&&pos[1]===L.goal[1]){draw();win('robot',lv);running=false}
-    else{const msg='Almost! The robot stopped before the star. Add more steps.';setSay(msg);speak(msg);sfx.oops();
+    if(pos[0]===L.goal[0]&&pos[1]===L.goal[1]){draw();win(id,lv);running=false}
+    else{const msg=fix?'Not yet! Find the wrong arrow and turn it.':'Almost! The robot missed the star. Fix your plan!';setSay(msg);speak(msg);sfx.oops();
       await sleep(900);if(!alive(tok))return;pos=L.start.slice();place();draw();lock(false)}
   };
 }
@@ -569,6 +664,124 @@ function loopGame(stage,lv){
     const msg=at>target?'Splash! Too many hops. Try a smaller number.':'Not there yet! Try a bigger number.';
     sfx.oops();shake(pond);setSay(msg);speak(msg);await sleep(1200);if(!alive(tok))return;
     at=0;place();running=false;stage.querySelectorAll('button').forEach(b=>b.disabled=false);
+  };
+}
+
+/* ---------- 6. Story Steps (putting steps in order) ---------- */
+function storyGame(stage,lv){
+  const L=STORY_LEVELS[lv];let at=0;
+  setSay(L.say);
+  let cards=shuffle(L.pics);if(cards.join()===L.pics.join())cards.reverse();
+  stage.innerHTML=`
+    <div class="seq">${L.pics.map((_,i)=>`<span class="bead q" data-slot="${i}">${i+1}</span>`).join('')}</div>
+    <div class="opts">${cards.map(c=>`<button class="opt" data-card="${c}">${c}</button>`).join('')}</div>`;
+  stage.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{
+    if(at>=L.pics.length)return;
+    if(b.dataset.card!==L.pics[at]){sfx.oops();shake(b);speak(at?'Hmm, what happens next?':'Hmm, what happens first?');return}
+    const s=stage.querySelector(`[data-slot="${at}"]`);s.textContent=L.pics[at];s.classList.add('filled');
+    b.disabled=true;b.style.visibility='hidden';sfx.yay();at++;
+    if(at===L.pics.length)win('story',lv);
+  });
+}
+
+/* ---------- 7. Animal Band (remembering instructions) ---------- */
+function bandGame(stage,lv){
+  const tok=current.token,NEED=2,len=lv+2;let got=0,seq=[],at=0,busy=true;
+  stage.innerHTML=`
+    <div class="dots">${'<span class="dot"></span>'.repeat(NEED)}</div>
+    <div class="band">${BAND.map((b,i)=>`<button class="player" data-p="${i}" style="background:${b.color}" aria-label="${b.name}">${b.pic}</button>`).join('')}</div>
+    <button class="big b-undo" id="replay">↺ Play it again</button>`;
+  const players=[...stage.querySelectorAll('[data-p]')],replay=stage.querySelector('#replay');
+  const lock=v=>{busy=v;replay.disabled=v;stage.querySelector('.band').classList.toggle('listening',v)};
+  const hit=async i=>{players[i].classList.add('lit');tone([BAND[i].note],.35,'triangle');await sleep(380);players[i].classList.remove('lit')};
+  const play=async wait=>{
+    lock(true);at=0;await sleep(wait);
+    for(const i of seq){if(!alive(tok))return;await hit(i);await sleep(170)}
+    if(alive(tok))lock(false);
+  };
+  const fresh=wait=>{seq=Array.from({length:len},()=>Math.floor(Math.random()*BAND.length));
+    if(seq.every(x=>x===seq[0]))seq[len-1]=(seq[0]+1)%BAND.length;play(wait)};
+  replay.onclick=()=>{if(!busy)play(200)};
+  players.forEach((b,i)=>b.onclick=async()=>{
+    if(busy)return;
+    if(i!==seq[at]){lock(true);sfx.oops();shake(b);setSay('Oops! Watch and listen again.');speak('Oops! Watch and listen again.');play(1900);return}
+    at++;hit(i);
+    if(at<seq.length)return;
+    lock(true);got++;stage.querySelectorAll('.dot')[got-1].classList.add('on');await sleep(600);if(!alive(tok))return;
+    if(got>=NEED){win('band',lv);return}
+    setSay('Great! Now a new song.');speak('Great! Now a new song.');fresh(1700);
+  });
+  fresh(state.muted?900:3800);
+}
+
+/* ---------- 8. Secret Code (symbols stand for things) ---------- */
+function codeGame(stage,lv){
+  const L=CODE_LEVELS[lv];
+  const key=shuffle(CODE_PICS).slice(0,L.keys).map((pic,i)=>({pic,sym:CODE_SYMS[i]}));
+  const msg=shuffle([...key,...Array.from({length:L.len-L.keys},()=>pick(key))]);let at=0;
+  const sym=s=>`<b style="color:${s.color}">${s.ch}</b>`;
+  stage.innerHTML=`
+    <div class="rule keys">${key.map(k=>`<span>${sym(k.sym)} = ${k.pic}</span>`).join('')}</div>
+    <div class="seq">${msg.map((k,i)=>`<span class="secret"><span class="bead">${sym(k.sym)}</span><span class="bead q" data-slot="${i}">?</span></span>`).join('')}</div>
+    <div class="opts">${shuffle(key).map(k=>`<button class="opt" data-pic="${k.pic}">${k.pic}</button>`).join('')}</div>`;
+  const mark=()=>stage.querySelectorAll('.secret').forEach((s,i)=>s.classList.toggle('now',i===at));
+  mark();
+  stage.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{
+    if(at>=msg.length)return;
+    if(b.dataset.pic!==msg[at].pic){sfx.oops();shake(b);speak('Look at the key at the top!');return}
+    const s=stage.querySelector(`[data-slot="${at}"]`);s.textContent=msg[at].pic;s.classList.add('filled');sfx.yay();at++;mark();
+    if(at===msg.length)win('code',lv);
+  });
+}
+
+/* ---------- 9. Pixel Painter (pictures are made of squares) ---------- */
+function pixelGame(stage,lv){
+  const P=PIXEL_LEVELS[lv],n=P.length,want=P.join('');const used=[...new Set(want.replace(/\./g,''))];
+  const mine=Array(n*n).fill('.');let col=used[0],done=false;
+  const bg=c=>c==='.'?'var(--tile)':PIXEL_COLORS[c].hex;
+  stage.innerHTML=`
+    <div class="pixels">
+      <div class="pixbox"><h3>Copy this</h3><div class="pix" style="--n:${n}">${[...want].map(c=>`<span style="background:${bg(c)}"></span>`).join('')}</div></div>
+      <div class="pixbox"><h3>Paint here</h3><div class="pix" style="--n:${n}">${mine.map((_,i)=>`<button data-px="${i}" aria-label="Row ${Math.floor(i/n)+1}, square ${i%n+1}"></button>`).join('')}</div></div>
+    </div>
+    <div class="nums">${used.map(c=>`<button class="paint ${c===col?'sel':''}" data-col="${c}" style="background:${bg(c)}" aria-label="${PIXEL_COLORS[c].name} paint"></button>`).join('')}</div>`;
+  stage.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{
+    col=b.dataset.col;sfx.tap();speak(PIXEL_COLORS[col].name);
+    stage.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('sel',x===b))});
+  stage.querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{
+    if(done)return;const i=+b.dataset.px;mine[i]=mine[i]===col?'.':col;b.style.background=bg(mine[i]);sfx.tap();
+    if(mine.join('')===want){done=true;win('pixel',lv)}
+  });
+}
+
+/* ---------- 10. Rocket Count (a number the computer remembers) ---------- */
+function rocketGame(stage,lv){
+  const L=ROCKET_LEVELS[lv],tok=current.token;let fuel=L.start,busy=false;
+  setSay(`The rocket needs ${L.goal} fuel. Tap the buttons to change the number, then press Launch.`);
+  stage.innerHTML=`
+    <div class="launch">
+      <div class="ship" id="ship">🚀</div>
+      <div class="gauges">
+        <div class="gauge"><span>Needs</span><b>${L.goal}</b></div>
+        <div class="gauge mine"><span>Fuel</span><b id="fuel"></b></div>
+      </div>
+      <div class="tank" id="tank">${'<i></i>'.repeat(10)}</div>
+    </div>
+    <div class="nums">${L.ops.map(o=>`<button class="big ${o>0?'b-sky':'b-tomato'} op" data-op="${o}">${o>0?'+':'−'}${Math.abs(o)}</button>`).join('')}</div>
+    <button class="big b-go" id="go">🚀 Launch!</button>`;
+  const ship=stage.querySelector('#ship'),tank=stage.querySelector('#tank');
+  const draw=()=>{stage.querySelector('#fuel').textContent=fuel;
+    [...tank.children].forEach((d,i)=>{d.className=(i<fuel?'on':'')+(i===L.goal-1?' line':'')})};
+  draw();
+  stage.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+    if(busy)return;const v=fuel+(+b.dataset.op);
+    if(v<0||v>10){sfx.oops();shake(tank);return}
+    fuel=v;sfx.step();draw();speak(String(fuel))});
+  stage.querySelector('#go').onclick=async()=>{
+    if(busy)return;
+    if(fuel!==L.goal){const m=fuel<L.goal?'Not enough fuel. Add some more!':'Too much fuel. Take some away!';sfx.oops();shake(ship);setSay(m);speak(m);return}
+    busy=true;speak('Three, two, one, blast off!');await sleep(state.muted?300:1900);if(!alive(tok))return;
+    ship.classList.add('fly');sfx.yay();await sleep(1000);if(alive(tok))win('rocket',lv);
   };
 }
 

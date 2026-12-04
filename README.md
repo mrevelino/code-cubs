@@ -17,4 +17,4 @@ Ten little coding games for 4 and 5 year olds. No reading needed: every game spe
 | Pixel Painter | Pixels: copy a picture square by square |
 | Rocket Count | Variables: change a stored number to reach a goal |
 
-Stars are saved in the browser. Every 2 stars unlocks a sticker. It is a single `index.html` file with no build step.
+Every game has 10 levels. Stars are saved in the browser. Every 2 stars unlocks a sticker. It is a single `index.html` file with no build step.

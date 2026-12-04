@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 .game .art{font-size:64px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}
 .game h2{font-size:clamp(22px,4.4vw,30px);font-weight:700}
 .game .tag{align-self:flex-start;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.game .stars{margin-top:auto;font-size:22px;letter-spacing:2px}
+.game .stars{overflow-wrap:anywhere;line-height:1.2;margin-top:auto;font-size:22px;letter-spacing:2px}
 .g-robot{background:var(--sky)}
 .g-pattern{background:var(--plum)}
 .g-sort{background:var(--tomato)}
@@ -92,7 +92,7 @@ details.grown[open] summary::before{transform:rotate(90deg)}
 /* game shell */
 .ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ghead h2{font-size:clamp(24px,5vw,34px);flex:1;min-width:0}
-.levels{display:flex;gap:8px;flex-wrap:wrap}
+.levels{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;flex-basis:100%}
 .lvl{width:44px;height:44px;border-radius:50%;background:var(--card);border:3px solid var(--line);font-family:var(--font-display);font-weight:700;font-size:19px}
 .lvl.done{background:var(--sun);border-color:#E9AE1B}
 .lvl.cur{outline:4px solid var(--ink);outline-offset:2px}
@@ -155,10 +155,10 @@ details.grown[open] summary::before{transform:rotate(90deg)}
 
 /* loop */
 .pond{position:relative;width:min(100%,640px);background:#BFE5FA;border-radius:28px;padding:30px 8px 18px;border:4px solid #9ED3F0}
-.pads{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.pads{display:grid;grid-template-columns:repeat(var(--p),1fr);gap:4px}
 .lily{aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--grass);display:grid;place-items:center;font-size:clamp(18px,5vw,30px);box-shadow:inset 0 -5px 0 rgba(0,0,0,.15);position:relative}
 .lily .n{position:absolute;bottom:-22px;font-family:var(--font-display);font-weight:600;color:var(--ink);font-size:15px}
-.frog{position:absolute;top:24px;aspect-ratio:1;width:calc((100% - 16px - 24px)/7);display:grid;place-items:center;font-size:clamp(30px,8vw,48px);transition:left .3s ease;pointer-events:none}
+.frog{position:absolute;top:24px;aspect-ratio:1;width:calc((100% - 12px)/var(--p) - 4px);display:grid;place-items:center;font-size:clamp(30px,8vw,48px);transition:left .3s ease;pointer-events:none}
 .frog.hop{animation:hop .3s ease}
 .code{font-family:ui-monospace,'Cascadia Code',Consolas,monospace;background:var(--ink);color:#fff;border-radius:22px;padding:16px 20px;font-size:clamp(18px,4.5vw,24px);display:flex;flex-direction:column;gap:6px;width:min(100%,420px)}
 .code .k{color:var(--sun);font-weight:700}
@@ -184,6 +184,9 @@ details.grown[open] summary::before{transform:rotate(90deg)}
 .player{aspect-ratio:1;max-width:100%;border-radius:32px;font-size:clamp(60px,18vw,92px);box-shadow:0 7px 0 rgba(0,0,0,.2);transition:transform .12s,filter .12s}
 .band.listening .player{filter:brightness(.72)}
 .band .player.lit{transform:scale(1.07);filter:brightness(1.12);outline:7px solid var(--sun)}
+.pond.long .frog{font-size:clamp(22px,6vw,42px)}
+.band.six{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,560px)}
+.band.six .player{font-size:clamp(46px,13vw,84px)}
 .keys span{font-size:32px}
 .secret{display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:22px;border:4px solid transparent}
 .secret.now{border-color:var(--sun)}
@@ -222,6 +225,9 @@ details.grown[open] summary::before{transform:rotate(90deg)}
   .game .art{font-size:48px}
   .pad{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px)}
   .big{font-size:21px;padding:10px 16px}
+  .pixels{grid-template-columns:1fr;justify-items:center}
+  .pixbox{width:100%}
+  .pixbox:first-child{width:150px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -285,9 +291,14 @@ const ROBOT_LEVELS=[
   {start:[4,1],goal:[1,1],rocks:[]},
   {start:[0,0],goal:[2,3],rocks:[[0,2],[1,2]]},
   {start:[4,0],goal:[0,4],rocks:[[2,0],[2,1],[2,2]]},
-  {start:[0,0],goal:[4,4],rocks:[[0,2],[1,2],[3,1],[3,2],[3,3]]}
+  {start:[0,0],goal:[4,4],rocks:[[0,2],[1,2],[3,1],[3,2],[3,3]]},
+  {start:[4,4],goal:[0,0],rocks:[[4,3],[3,3],[1,0],[1,1],[0,3]]},
+  {start:[2,2],goal:[0,0],rocks:[[1,2],[2,1],[1,1],[0,2]]},
+  {start:[0,4],goal:[4,4],rocks:[[1,4],[1,3],[3,4],[3,3],[3,2]]},
+  {start:[4,0],goal:[4,4],rocks:[[4,1],[3,1],[2,1],[2,3],[3,3],[4,3]]},
+  {start:[0,0],goal:[2,2],rocks:[[1,0],[1,1],[1,2],[1,3],[2,3],[2,1]]}
 ];
-const PATTERN_LEVELS=['AB','AAB','ABC','ABB','mix'];
+const PATTERN_LEVELS=['AB','AAB','ABC','ABB','mix','AABB','AABC','ABAC','ABCD','mix4'];
 const PATTERN_SETS=[['🍎','🍌','🍇','🍊'],['🐶','🐱','🐸','🐵'],['❤️','💛','💙','💚'],['🚗','🚀','🚂','🚁']];
 const SORT_LEVELS=[
   {a:{label:'Red',icon:'❤️',color:'#E5483A',items:['🍎','🍓','🍒','🚒','🌹']},
@@ -301,7 +312,25 @@ const SORT_LEVELS=[
    test:'does it go in the sky?'},
   {a:{label:'Green',icon:'💚',color:'#29B06E',items:['🌲','🐸','🍏','🥒','🐢']},
    b:{label:'Blue',icon:'💙',color:'#3D9DE8',items:['🐳','🦋','💧','🚙','👖']},
-   test:'is it green?'}
+   test:'is it green?'},
+  {a:{label:'Fruit',icon:'🍎',color:'#E5483A',items:['🍌','🍓','🍇','🍊','🍍']},
+   b:{label:'Veggies',icon:'🥕',color:'#29B06E',items:['🌽','🥒','🥔','🍆','🥕']},
+   test:'is it a fruit?'},
+  {a:{label:'Hot',icon:'🔥',color:'#E5483A',items:['☀️','🍲','☕','🍕','🌋']},
+   b:{label:'Cold',icon:'❄️',color:'#3D9DE8',items:['⛄','🍦','🍧','🏔️','🐧']},
+   test:'is it hot?'},
+  {a:{label:'Night',icon:'🌙',color:'#34506A',items:['⭐','🦉','😴','🌃','🦇']},
+   b:{label:'Day',icon:'☀️',color:'#D98E04',items:['🌻','🌈','🐓','🏫','🏖️']},
+   test:'is it for night time?'},
+  {a:{label:'4 legs',icon:'🐾',color:'#8B5AD4',items:['🐕','🐈','🐄','🐎','🐘']},
+   b:{label:'2 legs',icon:'👣',color:'#D98E04',items:['🐓','🐧','🦆','🐤','🦃']},
+   test:'does it have four legs?'},
+  {a:{label:'Farm',icon:'🚜',color:'#B8680F',items:['🐄','🐖','🐑','🐓','🐎']},
+   b:{label:'Jungle',icon:'🌴',color:'#1C8A54',items:['🐅','🐘','🐒','🐊','🐆']},
+   test:'does it live on a farm?'},
+  {a:{label:'Not food',icon:'🚫',color:'#C2463C',items:['🚗','👟','⚽','📖','🔑']},
+   b:{label:'Food',icon:'🍽️',color:'#29B06E',items:['🍕','🍪','🍌','🍞','🍰']},
+   test:'is it NOT food?'}
 ];
 /* Each plan has exactly one wrong arrow. Tapping an arrow turns it. */
 const BUG_LEVELS=[
@@ -309,42 +338,67 @@ const BUG_LEVELS=[
   {start:[4,1],goal:[2,2],rocks:[],prog:'uul'},
   {start:[0,0],goal:[2,2],rocks:[[1,1],[0,2]],prog:'ddlr'},
   {start:[4,0],goal:[1,3],rocks:[[3,0],[3,1]],prog:'rrurur'},
-  {start:[0,4],goal:[4,0],rocks:[[2,4],[1,2],[4,2],[2,1]],prog:'dlddlrdl'}
+  {start:[0,4],goal:[4,0],rocks:[[2,4],[1,2],[4,2],[2,1]],prog:'dlddlrdl'},
+  {start:[0,0],goal:[3,3],rocks:[[1,0],[1,1],[2,3]],prog:'rldddr'},
+  {start:[4,4],goal:[0,2],rocks:[[1,4],[3,3],[2,1]],prog:'uulduu'},
+  {start:[2,0],goal:[2,4],rocks:[[2,1],[2,2],[2,3],[0,2]],prog:'ururrd'},
+  {start:[4,3],goal:[0,3],rocks:[[3,2],[2,0],[1,1],[2,3]],prog:'lluuluur'},
+  {start:[0,0],goal:[2,2],rocks:[[1,0],[1,1],[1,2],[1,3],[2,3],[2,1]],prog:'rrrrdddldu'}
 ];
 const STORY_LEVELS=[
   {pics:['🥚','🐣','🐔'],say:'First there is an egg. Then a chick hatches. Last, it is a big hen!'},
   {pics:['🌱','🌳','🍎'],say:'First a little plant. Then a big tree. Last, an apple to eat!'},
   {pics:['🛁','👕','📖','😴'],say:'Bedtime! Take a bath, put on a shirt, read a book, then sleep.'},
   {pics:['☁️','❄️','⛄','💧'],say:'A cloud comes. Snow falls. We make a snowman. Then it melts!'},
-  {pics:['✏️','✉️','📮','🚚','🏠'],say:'Write a letter. Put it in an envelope. Post it. A truck drives it. It is home!'}
+  {pics:['✏️','✉️','📮','🚚','🏠'],say:'Write a letter. Put it in an envelope. Post it. A truck drives it. It is home!'},
+  {pics:['🐛','🍃','😴','🦋'],say:'A caterpillar wakes up. It eats a leaf. It goes to sleep. Now it is a butterfly!'},
+  {pics:['🌽','🔥','🍿','🎬'],say:'Get some corn. Make it hot. Pop! It is popcorn. Now watch a movie!'},
+  {pics:['⏰','🍳','🎒','🚌','🏫'],say:'The clock rings. Eat an egg. Take your bag. Ride the bus. You are at school!'},
+  {pics:['✉️','🎈','🎂','🎁','📷'],say:'A party! Send a letter. Blow up a balloon. Eat the cake. Open a gift. Take a photo!'},
+  {pics:['🎒','🚗','✈️','🏖️','📷','🏠'],say:'Pack your bag. Ride in the car. Fly in the plane. Play at the beach. Take a photo. Go back home!'}
 ];
-const BAND_LEVELS=5;
+const BAND_LEVELS=[[2,2],[2,4],[3,4],[3,6],[4,4],[4,6],[5,4],[5,6],[6,4],[6,6]]; /* [notes to remember, animals] */
 const BAND=[
   {pic:'🐸',name:'Frog',color:'#29B06E',note:262},
   {pic:'🐶',name:'Dog',color:'#E9A912',note:330},
   {pic:'🐱',name:'Cat',color:'#D9488B',note:392},
-  {pic:'🐦',name:'Bird',color:'#3D9DE8',note:523}
+  {pic:'🐦',name:'Bird',color:'#3D9DE8',note:523},
+  {pic:'🐮',name:'Cow',color:'#8B5AD4',note:659},
+  {pic:'🐷',name:'Pig',color:'#E5633A',note:784}
 ];
-const CODE_LEVELS=[{keys:2,len:3},{keys:3,len:3},{keys:3,len:4},{keys:4,len:4},{keys:4,len:5}];
-const CODE_PICS=['🐶','🐱','🐵','🐷','🐰','🐼'];
-const CODE_SYMS=[{ch:'▲',color:'#E5483A'},{ch:'●',color:'#2577B8'},{ch:'■',color:'#1C8A54'},{ch:'★',color:'#8B5AD4'}];
-const PIXEL_COLORS={r:{name:'Red',hex:'#E5483A'},y:{name:'Yellow',hex:'#FFC63A'},g:{name:'Green',hex:'#29B06E'},b:{name:'Blue',hex:'#3D9DE8'}};
+const CODE_LEVELS=[{keys:2,len:3},{keys:3,len:3},{keys:3,len:4},{keys:4,len:4},{keys:4,len:5},{keys:4,len:6},{keys:5,len:5},{keys:5,len:6},{keys:6,len:6},{keys:6,len:8}];
+const CODE_PICS=['🐶','🐱','🐵','🐷','🐰','🐼','🦁','🐸'];
+const CODE_SYMS=[{ch:'▲',color:'#E5483A'},{ch:'●',color:'#2577B8'},{ch:'■',color:'#1C8A54'},{ch:'★',color:'#8B5AD4'},{ch:'◆',color:'#B8680F'},{ch:'+',color:'#1D3445'}];
+const PIXEL_COLORS={r:{name:'Red',hex:'#E5483A'},y:{name:'Yellow',hex:'#FFC63A'},g:{name:'Green',hex:'#29B06E'},b:{name:'Blue',hex:'#3D9DE8'},n:{name:'Brown',hex:'#8A5A33'}};
 const PIXEL_LEVELS=[
   ['.r.','rrr','.r.'],
   ['b...','bb..','bbb.','bbbb'],
   ['.r.r.','rrrrr','rrrrr','.rrr.','..r..'],
   ['..r..','.ryr.','..r..','..g..','.gg..'],
-  ['..r..','.rrr.','rrrrr','.yby.','.yby.']
+  ['..r..','.rrr.','rrrrr','.yby.','.yby.'],
+  ['..r..','..rr.','..r..','bbbbb','.bbb.'],
+  ['yyyyy','ybyby','yyyyy','yrrry','yyyyy'],
+  ['..gg..','.gggg.','gggggg','gggggg','..nn..','..nn..'],
+  ['..rr..','.bbbb.','.byyb.','.bbbb.','rbbbbr','r.yy.r'],
+  ['.b..b.','bbbbbb','bybbyb','bbbbbb','brrrrb','bbbbbb']
 ];
 const ROCKET_LEVELS=[
   {start:0,goal:3,ops:[1]},
   {start:2,goal:6,ops:[1,-1]},
   {start:8,goal:5,ops:[1,-1]},
   {start:0,goal:7,ops:[2,1]},
-  {start:1,goal:9,ops:[5,-1,1]}
+  {start:1,goal:9,ops:[5,-1,1]},
+  {start:4,goal:10,ops:[1,2]},
+  {start:9,goal:2,ops:[-1,-2]},
+  {start:0,goal:8,ops:[5,-1]},
+  {start:10,goal:3,ops:[-5,1]},
+  {start:1,goal:6,ops:[3,-2]}
 ];
 
-const LOOP_LEVELS=[2,3,5,4,6];
+const LOOP_LEVELS=[
+  {goal:2,jump:1},{goal:3,jump:1},{goal:5,jump:1},{goal:4,jump:1},{goal:6,jump:1},
+  {goal:4,jump:2},{goal:6,jump:2},{goal:8,jump:2},{goal:9,jump:3},{goal:10,jump:2}
+];
 
 const GAMES={
   robot:{name:'Robot Road',art:'🤖',tag:'Steps',cls:'g-robot',levels:ROBOT_LEVELS.length,
@@ -358,7 +412,7 @@ const GAMES={
   bug:{name:'Bug Hunt',art:'🐞',tag:'Fix it',cls:'g-bug',levels:BUG_LEVELS.length,
     intro:'One arrow is wrong! Tap it to turn it, then press Go.'},
   story:{name:'Story Steps',art:'📖',tag:'In order',cls:'g-story',levels:STORY_LEVELS.length,intro:''},
-  band:{name:'Animal Band',art:'🎵',tag:'Remember',cls:'g-band',levels:BAND_LEVELS,
+  band:{name:'Animal Band',art:'🎵',tag:'Remember',cls:'g-band',levels:BAND_LEVELS.length,
     intro:'Watch the animals sing. Then tap them in the same order!'},
   code:{name:'Secret Code',art:'🔑',tag:'Symbols',cls:'g-code',levels:CODE_LEVELS.length,
     intro:'Each shape is a secret animal. Look at the key and find them!'},
@@ -367,7 +421,8 @@ const GAMES={
   rocket:{name:'Rocket Count',art:'🚀',tag:'Numbers',cls:'g-rocket',levels:ROCKET_LEVELS.length,intro:''}
 };
 
-const STICKERS=['🐊','🚀','🚒','🦁','🐙','🌈','🦄','🚂','🐉','🏆','🐬','🚁','🐯','🎸','🐼','⚽','🦊','🚜','🐧','🎡','🦉','🏰','🐢','👑'];
+const STICKERS=['🐊','🚀','🚒','🦁','🐙','🌈','🦄','🚂','🐉','🏆','🐬','🚁','🐯','🎸','🐼','⚽','🦊','🚜','🐧','🎡','🦉','🏰','🐢','👑',
+  '🐘','🚓','🍦','🐨','🎈','🚲','🐳','🎪','🐝','🚑','🍩','🐵','⛵','🎁','🐻','🏀','🦋','🚌','🐸','🎠','🐺','🎺','🍭','🐠','🌟','💎'];
 const MAX_STARS=Object.values(GAMES).reduce((s,g)=>s+g.levels,0);
 const totalStars=()=>Object.keys(GAMES).reduce((s,k)=>s+Math.min(state.progress[k]||0,GAMES[k].levels),0);
 const stickerCount=()=>Math.min(STICKERS.length,Math.floor(totalStars()/2));
@@ -576,11 +631,12 @@ function robotGame(stage,lv,id='robot'){
 function patternGame(stage,lv){
   const NEED=4;let got=0,busy=false;const tok=current.token;
   function round(){
-    const type=PATTERN_LEVELS[lv]==='mix'?pick(['AB','AAB','ABC','ABB']):PATTERN_LEVELS[lv];
+    const kind=PATTERN_LEVELS[lv];
+    const type=kind==='mix'?pick(['AB','AAB','ABC','ABB']):kind==='mix4'?pick(['AABB','AABC','ABAC','ABCD']):kind;
     const set=shuffle(pick(PATTERN_SETS));
     const letters=[...new Set(type.split(''))];const map={};letters.forEach((l,i)=>map[l]=set[i]);
     const unit=type.split('').map(l=>map[l]);
-    const len=type.length===3?6:6;
+    const len=type.length===4?pick([7,8]):pick([5,6,7]); /* vary it, or the answer is always the first picture */
     const seq=Array.from({length:len},(_,i)=>unit[i%unit.length]);
     const ans=unit[len%unit.length];
     const others=shuffle(set.filter(s=>s!==ans)).slice(0,2);
@@ -607,9 +663,10 @@ function patternGame(stage,lv){
 /* ---------- 3. Sorting Machine (if / then) ---------- */
 function sortGame(stage,lv){
   const L=SORT_LEVELS[lv],tok=current.token;
-  const queue=shuffle([...shuffle(L.a.items).slice(0,3).map(i=>({i,box:'a'})),...shuffle(L.b.items).slice(0,3).map(i=>({i,box:'b'}))]);
   const inBox={a:[],b:[]};let idx=0,busy=false;
-  setSay(`If it is ${L.a.label.toLowerCase()}, put it in the ${L.a.label} box. If not, put it in the ${L.b.label} box.`);
+  const each=lv<4?3:4,ask=L.test[0].toUpperCase()+L.test.slice(1);
+  const queue=shuffle([...shuffle(L.a.items).slice(0,each).map(i=>({i,box:'a'})),...shuffle(L.b.items).slice(0,each).map(i=>({i,box:'b'}))]);
+  setSay(`${ask} If yes, tap the ${L.a.label} box. If no, tap the ${L.b.label} box.`);
   stage.innerHTML=`
     <div class="rule"><span>IF <em>${L.test}</em></span><span>YES → ${L.a.icon}</span><span>NO → ${L.b.icon}</span></div>
     <div class="item" id="item"></div>
@@ -628,24 +685,25 @@ function sortGame(stage,lv){
       await sleep(480);if(!alive(tok))return;idx++;
       if(idx>=queue.length){win('sort',lv);return}
       show();busy=false;
-    }else{sfx.oops();shake(item);speak(`Hmm. Is it ${L.a.label.toLowerCase()}? Try the other box.`)}
+    }else{sfx.oops();shake(item);speak(`Hmm. ${ask} Try the other box.`)}
   });
 }
 
 /* ---------- 4. Froggy Loop (repeat) ---------- */
 function loopGame(stage,lv){
-  const target=LOOP_LEVELS[lv],tok=current.token;let n=1,running=false,at=0;
-  const pads=Array.from({length:7},(_,i)=>`<div class="lily">${i===target?FLY:''}${i>0?`<span class="n">${i}</span>`:''}</div>`).join('');
+  const {goal:target,jump}=LOOP_LEVELS[lv],count=jump>1?11:7,tok=current.token;let n=1,running=false,at=0;
+  const pads=Array.from({length:count},(_,i)=>`<div class="lily">${i===target?FLY:''}${i>0?`<span class="n">${i}</span>`:''}</div>`).join('');
   stage.innerHTML=`
-    <div class="pond"><div class="pads">${pads}</div><div class="frog" id="frog">🐸</div></div>
+    <div class="pond ${jump>1?'long':''}" style="--p:${count}"><div class="pads">${pads}</div><div class="frog" id="frog">🐸</div></div>
     <div class="code" aria-label="Your loop">
       <div><span class="k">repeat</span><span class="num" id="num">1</span><span class="k">times</span></div>
-      <div class="body">🐸 hop</div>
+      <div class="body">🐸 ${jump>1?`jump ${jump} pads`:'hop'}</div>
     </div>
     <div class="nums">${[1,2,3,4,5,6].map(i=>`<button class="nb ${i===1?'sel':''}" data-n="${i}">${i}</button>`).join('')}</div>
     <button class="big b-go" id="go">▶ Go!</button>`;
+  if(jump>1)setSay(`The frog jumps ${jump} pads each time! How many jumps to reach the fly?`);
   const frog=stage.querySelector('#frog'),pond=stage.querySelector('.pond');
-  const place=()=>{frog.style.left=`calc(8px + ${at} * ((100% - 16px - 24px) / 7 + 4px))`};
+  const place=()=>{frog.style.left=`calc(8px + ${at} * (100% - 12px) / ${count})`};
   place();
   stage.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
     if(running)return;n=+b.dataset.n;sfx.tap();
@@ -656,7 +714,8 @@ function loopGame(stage,lv){
     at=0;place();await sleep(150);
     for(let i=0;i<n;i++){
       if(!alive(tok))return;
-      at++;frog.classList.remove('hop');void frog.offsetWidth;frog.classList.add('hop');sfx.step();place();
+      if(at+jump>=count){at=count;break}
+      at+=jump;frog.classList.remove('hop');void frog.offsetWidth;frog.classList.add('hop');sfx.step();place();
       speak(String(i+1));await sleep(560);
     }
     if(!alive(tok))return;
@@ -686,10 +745,10 @@ function storyGame(stage,lv){
 
 /* ---------- 7. Animal Band (remembering instructions) ---------- */
 function bandGame(stage,lv){
-  const tok=current.token,NEED=2,len=lv+2;let got=0,seq=[],at=0,busy=true;
+  const tok=current.token,NEED=2,[len,size]=BAND_LEVELS[lv],team=BAND.slice(0,size);let got=0,seq=[],at=0,busy=true;
   stage.innerHTML=`
     <div class="dots">${'<span class="dot"></span>'.repeat(NEED)}</div>
-    <div class="band">${BAND.map((b,i)=>`<button class="player" data-p="${i}" style="background:${b.color}" aria-label="${b.name}">${b.pic}</button>`).join('')}</div>
+    <div class="band ${size>4?'six':''}">${team.map((b,i)=>`<button class="player" data-p="${i}" style="background:${b.color}" aria-label="${b.name}">${b.pic}</button>`).join('')}</div>
     <button class="big b-undo" id="replay">↺ Play it again</button>`;
   const players=[...stage.querySelectorAll('[data-p]')],replay=stage.querySelector('#replay');
   const lock=v=>{busy=v;replay.disabled=v;stage.querySelector('.band').classList.toggle('listening',v)};
@@ -699,8 +758,8 @@ function bandGame(stage,lv){
     for(const i of seq){if(!alive(tok))return;await hit(i);await sleep(170)}
     if(alive(tok))lock(false);
   };
-  const fresh=wait=>{seq=Array.from({length:len},()=>Math.floor(Math.random()*BAND.length));
-    if(seq.every(x=>x===seq[0]))seq[len-1]=(seq[0]+1)%BAND.length;play(wait)};
+  const fresh=wait=>{seq=Array.from({length:len},()=>Math.floor(Math.random()*size));
+    if(seq.every(x=>x===seq[0]))seq[len-1]=(seq[0]+1)%size;play(wait)};
   replay.onclick=()=>{if(!busy)play(200)};
   players.forEach((b,i)=>b.onclick=async()=>{
     if(busy)return;

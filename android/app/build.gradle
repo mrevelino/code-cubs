@@ -1,0 +1,70 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing reads keystore.properties, which only you have (it is not in git).
+def keyProps = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
+android {
+    namespace 'io.github.mrevelino.codecubs'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'io.github.mrevelino.codecubs'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The game itself is the website's index.html. Copy it in at build time and swap the
+// Google Fonts link for the bundled font files, so the app works offline and sends nothing out.
+def gameAssets = layout.buildDirectory.dir('generated/gameAssets')
+tasks.register('copyGame') {
+    def src = rootProject.file('../index.html')
+    inputs.file(src)
+    outputs.dir(gameAssets)
+    doLast {
+        def html = src.getText('UTF-8')
+        def fonts = '''<style>
+@font-face{font-family:'Fredoka';src:url('fonts/Fredoka.ttf') format('truetype');font-weight:300 700}
+@font-face{font-family:'Nunito';src:url('fonts/Nunito.ttf') format('truetype');font-weight:200 1000}
+</style>'''
+        html = html.replaceAll(/(?m)^<link rel="preconnect"[^\n]*\n/, '')
+        def link = ~/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/
+        if (!(html =~ link).find()) throw new GradleException('Google Fonts link not found in index.html')
+        html = html.replaceFirst(link, java.util.regex.Matcher.quoteReplacement(fonts))
+        if (html.contains('https://')) throw new GradleException('index.html still loads something from the internet')
+        def out = gameAssets.get().dir('www').asFile
+        out.mkdirs()
+        new File(out, 'index.html').setText(html, 'UTF-8')
+    }
+}
+android.sourceSets.main.assets.srcDir(gameAssets)
+preBuild.dependsOn('copyGame')

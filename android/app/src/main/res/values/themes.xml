@@ -1,0 +1,10 @@
+<resources>
+    <style name="CubsTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/cubs_bg</item>
+        <item name="android:statusBarColor">@color/cubs_bg</item>
+        <item name="android:navigationBarColor">@color/cubs_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <color name="cubs_bg">#E4F3EA</color>
+    <color name="icon_bg">#3D9DE8</color>
+</resources>

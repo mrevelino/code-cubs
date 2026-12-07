@@ -270,13 +270,16 @@ const sfx={
   oops:()=>tone([300,220],.16,'sawtooth'),
   win:()=>tone([523,659,784,659,784,1046],.14,'triangle')
 };
+/* The Android app has no Web Speech, so it passes speech to the phone's own voice through CubsTTS. */
 function speak(text){
   if(state.muted)return;
   try{
+    if(window.CubsTTS){CubsTTS.speak(text);return}
     const s=window.speechSynthesis;if(!s)return;
     s.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.pitch=1.25;s.speak(u);
   }catch(e){}
 }
+function hush(){try{if(window.CubsTTS)CubsTTS.stop();else speechSynthesis.cancel()}catch(e){}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -437,7 +440,7 @@ function topBar(){
 }
 function bindTop(){
   const m=document.getElementById('mute');
-  m.onclick=()=>{state.muted=!state.muted;save();try{speechSynthesis.cancel()}catch(e){}
+  m.onclick=()=>{state.muted=!state.muted;save();hush();
     m.textContent=state.muted?'🔇':'🔊';m.setAttribute('aria-label',state.muted?'Turn sound on':'Turn sound off');sfx.tap()};
 }
 
@@ -526,7 +529,7 @@ function openGame(id,lv){
   <button class="say" id="say"><span class="speaker">🗣️</span><span id="saytext">${g.intro}</span></button>
   <div class="stage" id="stage"></div>`;
   bindTop();
-  document.getElementById('back').onclick=()=>{sfx.tap();try{speechSynthesis.cancel()}catch(e){}home()};
+  document.getElementById('back').onclick=()=>{sfx.tap();hush();home()};
   document.getElementById('say').onclick=()=>speak(document.getElementById('saytext').textContent);
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{sfx.tap();openGame(id,+b.dataset.lv)});
   const stage=document.getElementById('stage');
@@ -844,6 +847,9 @@ function rocketGame(stage,lv){
   };
 }
 
+/* Android back button: leave a game first, and only close the app from the home screen. */
+window.cubsBack=()=>{const ov=document.querySelector('.overlay');if(ov)ov.remove();
+  if(current){hush();home();return true}return false};
 home();
 })();
 </script>

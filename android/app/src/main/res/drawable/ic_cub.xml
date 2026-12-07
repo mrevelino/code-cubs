@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A bear cub face with code brackets for eyes. Drawn in the 72dp safe zone of a 108dp icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#C98A4B" android:pathData="M30,40 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+    <path android:fillColor="#C98A4B" android:pathData="M78,40 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+    <path android:fillColor="#F2C89B" android:pathData="M30,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+    <path android:fillColor="#F2C89B" android:pathData="M78,40 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+    <path android:fillColor="#C98A4B" android:pathData="M54,58 m-27,0 a27,25 0 1,0 54,0 a27,25 0 1,0 -54,0"/>
+    <path android:fillColor="#F2C89B" android:pathData="M54,68 m-13,0 a13,10 0 1,0 26,0 a13,10 0 1,0 -26,0"/>
+    <path android:strokeColor="#1D3445" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M45,49 L40,54 L45,59"/>
+    <path android:strokeColor="#1D3445" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M63,49 L68,54 L63,59"/>
+    <path android:fillColor="#1D3445" android:pathData="M54,63 m-4.5,0 a4.5,3.5 0 1,0 9,0 a4.5,3.5 0 1,0 -9,0"/>
+    <path android:strokeColor="#1D3445" android:strokeWidth="2.5" android:strokeLineCap="round" android:pathData="M49,71 Q54,75 59,71"/>
+</vector>

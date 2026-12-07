@@ -18,3 +18,9 @@ Ten little coding games for 4 and 5 year olds. No reading needed: every game spe
 | Rocket Count | Variables: change a stored number to reach a goal |
 
 Every game has 10 levels. Stars are saved in the browser. Every 2 stars unlocks a sticker. It is a single `index.html` file with no build step.
+
+## Android app
+
+The `android` folder builds Code Cubs as an Android app for Google Play. See [android/PLAY-STORE.md](android/PLAY-STORE.md).
+
+Privacy policy: https://mrevelino.github.io/code-cubs/privacy.html
